@@ -1,19 +1,19 @@
 output "resource_group_name" {
-  value = azurerm_resource_group.rg.name
+  value = module.network.resource_group_name
 }
 
 output "vnet_id" {
-  value = azurerm_virtual_network.vnet.id
+  value = module.network.vnet_id
 }
 
 output "app_subnet_id" {
-  value = azurerm_subnet.app.id
+  value = module.network.app_subnet_id
 }
 
 output "data_subnet_id" {
-  value = azurerm_subnet.data.id
+  value = module.network.data_subnet_id
 }
 
 output "app_nsg_id" {
-  value = azurerm_network_security_group.app_nsg.id
+  value = module.network.app_nsg_id
 }

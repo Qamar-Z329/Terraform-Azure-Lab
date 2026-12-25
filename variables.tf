@@ -37,3 +37,10 @@ variable "data_subnet_prefix" {
   type    = list(string)
   default = ["10.20.2.0/24"]
 }
+variable "vnet_name" {
+  type = string
+}
+
+variable "nsg_name" {
+  type = string
+}
