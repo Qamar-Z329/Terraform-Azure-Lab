@@ -13,3 +13,16 @@ module "network" {
   tags                = local.common_tags
   nsg_rules           = local.nsg_rules
 }
+
+module "aks" {
+  source = "./modules/aks"
+
+  cluster_name        = "aks-lab-2026"
+  location            = var.location
+  resource_group_name = module.network.resource_group_name
+  dns_prefix          = "akslab2026"
+  app_subnet_id       = module.network.app_subnet_id
+  node_count          = 1
+  node_vm_size        = "Standard_DS2_v2"
+  tags                = local.common_tags
+}
